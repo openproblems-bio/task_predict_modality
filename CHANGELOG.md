@@ -1,5 +1,9 @@
 # task_predict_modality 0.2.1
 
+## NEW FUNCTIONALITY
+
+* Add `methods/observer_algebra` (Observer Algebra / `multiobserver`): Closed-form two-level Laird-Ware `HarmonicSupervisedMultiObserver` cross-modality predictor on raw `layers['counts']`.
+
 ## MAJOR CHANGES
 
 * Add `--seed` to all methods, controls and `run_benchmark`, so that reruns reproduce the predictions (PR #83).

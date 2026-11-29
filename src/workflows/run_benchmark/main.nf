@@ -25,7 +25,8 @@ methods = [
   senkin_tmp,
   scbutterfly,
   ss_opm,
-  scipenn
+  scipenn,
+  observer_algebra
 ]
 
 // construct list of metrics
