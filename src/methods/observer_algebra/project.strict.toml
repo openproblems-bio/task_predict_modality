@@ -1,0 +1,21 @@
+name = "openproblems_predict_modality_strict"
+profile = "strict"
+mode = "regression"
+enforce_raw_data = true
+allow_joint = "force_true"
+allow_harmonic = "auto"
+target_unit = "log1p"
+target_scale_policy = "isotropic"
+target_exposure = "none"
+
+[observer_specs.Mod1_Panel]
+unit = "log1p"
+scale_policy = "isotropic"
+exposure = "none"
+description = "Universal untouched raw count panel (Log1p, isotropic, exposure='none', max_dim=None)"
+
+[openproblems]
+n_panels = 3
+n_iter = 25
+readout = "auto_h4"
+use_batch = true

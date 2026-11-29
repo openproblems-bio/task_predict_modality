@@ -1,0 +1,43 @@
+name = "openproblems_predict_modality"
+mode = "regression"
+enforce_raw_data = true
+allow_joint = "force_true"
+allow_harmonic = "auto"
+target_unit = "log1p"
+target_exposure = "cp10k"
+
+[observer_specs.Mod1_Panel]
+unit = "log1p"
+scale_policy = "isotropic"
+exposure = "cp10k"
+description = "Disjoint raw Modality-1 count panel (layers['counts'], max_dim=None)"
+
+[openproblems]
+n_panels = 3
+n_iter = 25
+readout = "auto_h4"
+use_batch = true
+
+[openproblems.mod1_scale_by_slot]
+clr = "per_channel"
+prot_clr = "per_channel"
+log_cp10k = "isotropic"
+atac_tfidf = "isotropic"
+
+[openproblems.mod1_exposure_by_slot]
+clr = "none"
+prot_clr = "none"
+log_cp10k = "cp10k"
+atac_tfidf = "row_sum"
+
+[openproblems.target_scale_by_slot]
+clr = "per_channel"
+prot_clr = "per_channel"
+log_cp10k = "isotropic"
+atac_tfidf = "isotropic"
+
+[openproblems.target_exposure_by_slot]
+clr = "none"
+prot_clr = "none"
+log_cp10k = "cp10k"
+atac_tfidf = "row_sum"
