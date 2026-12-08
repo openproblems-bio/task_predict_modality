@@ -130,6 +130,7 @@ dependencies:
   - name: methods/cellmapper_linear
   - name: methods/cellmapper_scvi
   - name: methods/lm
+  - name: methods/hybrid_kernel_pm
   - name: methods/guanlab_dengkw_pm
   - name: methods/novel
   - name: methods/simple_mlp

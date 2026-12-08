@@ -99,6 +99,10 @@ authors:
     info:
       github: marius1311
       orcid: 0000-0002-4846-1266
+  - name: Zhiwen Zhang
+    roles: [contributor]
+    info:
+      github: zzhiwen168
 
 links:
   issue_tracker: https://github.com/openproblems-bio/task_predict_modality/issues
