@@ -1,3 +1,9 @@
+# task_predict_modality dev
+
+## NEW FUNCTIONALITY
+
+* `hybrid_kernel_pm`: Added HybridKernel-PM, a multi-view batch-aligned RBF kernel ridge, SVD ridge, and adaptive cosine-kNN ensemble with reference GroupKFold calibration and sparse chunked output.
+
 # task_predict_modality 0.2.1
 
 ## MAJOR CHANGES

@@ -18,6 +18,7 @@ methods = [
   cellmapper_linear,
   cellmapper_scvi,
   lm,
+  hybrid_kernel_pm,
   guanlab_dengkw_pm,
   novel,
   simple_mlp,

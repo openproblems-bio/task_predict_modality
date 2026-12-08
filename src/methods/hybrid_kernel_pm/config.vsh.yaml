@@ -1,0 +1,54 @@
+__merge__: ../../api/comp_method.yaml
+name: hybrid_kernel_pm
+label: HybridKernel-PM
+summary: Multi-view batch-aligned RBF kernel ridge, SVD ridge, and adaptive cosine-kNN ensemble for cross-modality prediction.
+description: |
+  HybridKernel-PM predicts target single-cell modality profiles across RNA <-> ADT and RNA <-> ATAC
+  pairs without test-target leakage. It builds a multi-view unsupervised latent space over
+  [train_mod1, test_mod1] combining L2-normalized SVD, TF-IDF/LSI SVD (for sparse inputs), and
+  per-batch feature-standardized SVD to align donor/site shifts. Within reference batch GroupKFold
+  cross-validation, it selects Ridge regularization, spectral-cached RBF Kernel Ridge hyperparameters
+  (exact dual for small training sets, Landmark-Nystrom for large sets), convex ensemble weights across
+  Ridge + RBF KRR + adaptive cosine-kNN, and a non-negative sparsity floor optimizing MSE/MAE and
+  correlation jointly. Predictions are streamed in memory-bounded chunks and stored as sparse CSC
+  matrices (with sparsity-matched pruning for high-dimensional sparse targets).
+references:
+  doi:
+    - 10.1101/2022.04.11.487796
+  bibtex:
+    - |
+      @inproceedings{luecken2021sandbox,
+        title={A sandbox for prediction and integration of DNA, RNA, and proteins in single cells},
+        author={Luecken, Malte D and Burkhardt, Daniel Bernard and Cannoodt, Robrecht and Lance, Christopher and others},
+        booktitle={NeurIPS Datasets and Benchmarks Track},
+        year={2021}
+      }
+links:
+  documentation: https://github.com/zzhiwen168/sc-openbench
+  repository: https://github.com/zzhiwen168/sc-openbench
+info:
+  preferred_normalization: log_cp10k
+arguments:
+  - name: "--n_pcs"
+    type: "integer"
+    default: 128
+    description: Number of SVD components for the primary L2-normalized input view.
+resources:
+  - type: python_script
+    path: script.py
+  - path: /src/utils/seed.py
+engines:
+  - type: docker
+    image: openproblems/base_python:1
+    setup:
+      - type: python
+        packages:
+          - numpy
+          - scipy
+          - scikit-learn
+          - anndata
+runners:
+  - type: executable
+  - type: nextflow
+    directives:
+      label: [midtime, midmem, midcpu]
